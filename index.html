@@ -1,135 +1,138 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="A responsive product catalog and shopping cart demo."
-    />
-    <title>Forma — Everyday Objects</title>
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="logo" href="#">forma<span>.</span></a>
-      <nav><a href="#catalog">Shop</a><a href="#about">About</a></nav>
-      <button
-        id="cartToggle"
-        class="cart-trigger"
-        aria-label="Open shopping cart"
-      >
-        Bag <span id="cartCount">0</span>
-      </button>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Internship Projects</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 35px;
+        }
+
+        header h1 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .projects {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 15px;
+            border: 1px solid #334155;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+        }
+
+        .card h2 {
+            margin-bottom: 18px;
+            font-size: 23px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            min-height: 65px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .card a:hover {
+            background: #1d4ed8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Welcome to My Projects</h1>
+
+        <p>Datheon Full Stack Web Development Internship</p>
+
+        <p>Explore My Four Completed Projects</p>
     </header>
-    <main>
-      <section class="hero">
-        <div>
-          <p class="eyebrow">CURATED FOR EVERYDAY</p>
-          <h1>Good things.<br /><em>Better living.</em></h1>
-          <p>Thoughtful finds for the spaces and moments that matter.</p>
-          <a href="#catalog" class="shop-link">Explore collection ↘</a>
+
+    <section class="projects">
+
+        <div class="card">
+            <h2>Task 1</h2>
+            <p>Personal Portfolio Website</p>
+            <a href="./Task-1-Portfolio/">View Project</a>
         </div>
-        <div class="hero-art">
-          <span>F</span><small>THE EVERYDAY EDIT<br />COLLECTION 01</small>
+
+        <div class="card">
+            <h2>Task 2</h2>
+            <p>CRUD Task Manager Application</p>
+            <a href="./Task-2-Task-Manager/">View Project</a>
         </div>
-      </section>
-      <section id="catalog" class="catalog">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">THE COLLECTION</p>
-            <h2>Shop all products</h2>
-          </div>
-          <span id="resultCount">Loading collection…</span>
+
+        <div class="card">
+            <h2>Task 3</h2>
+            <p>Weather Forecast Application</p>
+            <a href="./Task-3-Weather-App/">View Project</a>
         </div>
-        <div class="controls">
-          <input
-            id="searchInput"
-            type="search"
-            placeholder="Search products…"
-            aria-label="Search products"
-          />
-          <div id="categoryFilters" class="category-filters">
-            <button class="active" data-category="all">All</button
-            ><button data-category="electronics">Electronics</button
-            ><button data-category="jewelery">Jewelry</button
-            ><button data-category="men's clothing">Men</button
-            ><button data-category="women's clothing">Women</button>
-          </div>
-          <select id="sortSelect" aria-label="Sort products">
-            <option value="featured">Featured</option>
-            <option value="price-low">Price: low to high</option>
-            <option value="price-high">Price: high to low</option>
-            <option value="rating">Top rated</option>
-          </select>
+
+        <div class="card">
+            <h2>Task 4</h2>
+            <p>E-Commerce Website and Shopping Cart</p>
+            <a href="./Task-4-Ecommerce/">View Project</a>
         </div>
-        <p id="status" class="status" role="status"></p>
-        <div id="productGrid" class="product-grid"></div>
-      </section>
-      <section id="about" class="about">
-        <p class="eyebrow">LESS, BUT BETTER</p>
-        <h2>Objects with a purpose.<br /><em>Made to be lived with.</em></h2>
-      </section>
-    </main>
-    <div id="overlay" class="overlay"></div>
-    <aside
-      id="cartDrawer"
-      class="cart-drawer"
-      aria-label="Shopping cart"
-      aria-hidden="true"
-    >
-      <div class="drawer-head">
-        <div>
-          <p class="eyebrow">YOUR SELECTION</p>
-          <h2>Your bag <span id="drawerCount">0</span></h2>
-        </div>
-        <button id="closeCart" class="close-btn" aria-label="Close cart">
-          ×
-        </button>
-      </div>
-      <div id="cartItems" class="cart-items"></div>
-      <div id="emptyCart" class="empty-cart">
-        Your bag is waiting for something good.
-      </div>
-      <div class="cart-summary">
-        <div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
-        <div>
-          <span>Estimated shipping</span><strong id="shipping">$0.00</strong>
-        </div>
-        <div>
-          <span>Estimated tax (8%)</span><strong id="tax">$0.00</strong>
-        </div>
-        <div class="total">
-          <span>Total</span><strong id="total">$0.00</strong>
-        </div>
-        <button id="checkoutBtn" class="checkout-btn">
-          Continue to checkout</button
-        ><small>Demo checkout · No payment will be collected</small>
-      </div>
-    </aside>
-    <div
-      id="checkoutModal"
-      class="modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="checkoutTitle"
-      hidden
-    >
-      <div class="modal-card">
-        <button
-          id="closeModal"
-          class="close-btn"
-          aria-label="Close confirmation"
-        >
-          ×
-        </button>
-        <p class="eyebrow">ORDER PREVIEW</p>
-        <h2 id="checkoutTitle">You're all set.</h2>
-        <p>This is a demo checkout. No payment has been processed.</p>
-        <button id="doneBtn" class="checkout-btn">Back to shopping</button>
-      </div>
-    </div>
-    <footer>© 2026 Forma Store · Demo storefront using FakeStoreAPI</footer>
-  </body>
+
+    </section>
+
+    <footer>
+        <p>Created for Datheon Internship</p>
+        <p>Full Stack Web Development</p>
+    </footer>
+
+</body>
 </html>
