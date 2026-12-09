@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Live weather and five-day forecast for cities worldwide."
+    />
+    <title>Atmos — Weather</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="weather-app">
+      <header>
+        <a class="brand" href="#">◉ atmos</a><span>WEATHER, CLEARLY.</span>
+      </header>
+      <section class="intro">
+        <p class="eyebrow">YOUR WORLD, AT A GLANCE</p>
+        <h1>Find your<br /><em>forecast.</em></h1>
+        <p>Real-time conditions and a five-day outlook, wherever you are.</p>
+      </section>
+      <form id="searchForm" class="search">
+        <label class="sr-only" for="cityInput">Search city</label
+        ><input
+          id="cityInput"
+          placeholder="Enter a city (e.g. Lahore)"
+          value="Lahore"
+          required
+        /><button type="submit">Search <span>↗</span></button>
+      </form>
+      <p id="status" class="status" role="status">
+        Search for a city to see its weather.
+      </p>
+      <section id="weatherContent" class="weather-content" hidden>
+        <div class="current-card">
+          <div>
+            <p class="eyebrow" id="locationName">LOCATION</p>
+            <p class="date" id="todayDate"></p>
+            <div class="temperature">
+              <span id="temperature">--</span><sup>°C</sup>
+            </div>
+            <h2 id="condition">—</h2>
+          </div>
+          <div class="weather-symbol" id="weatherIcon">☀️</div>
+          <div class="metrics">
+            <div>
+              <span>FEELS LIKE</span><strong id="feelsLike">--°</strong>
+            </div>
+            <div><span>HUMIDITY</span><strong id="humidity">--%</strong></div>
+            <div><span>WIND SPEED</span><strong id="wind">-- km/h</strong></div>
+            <div>
+              <span>PRESSURE</span><strong id="pressure">-- hPa</strong>
+            </div>
+          </div>
+        </div>
+        <div class="forecast-heading">
+          <div>
+            <p class="eyebrow">THE WEEK AHEAD</p>
+            <h2>5-day forecast</h2>
+          </div>
+          <span>DAILY OUTLOOK</span>
+        </div>
+        <div id="forecast" class="forecast-grid"></div>
+      </section>
+      <footer>Weather data by Open-Meteo · No API key required</footer>
+    </main>
+  </body>
+</html>

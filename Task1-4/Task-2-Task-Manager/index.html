@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A responsive task manager with categories, due dates and local storage."
+    />
+    <title>FocusFlow — Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#"
+          ><span class="brand-mark">F</span> FocusFlow</a
+        >
+        <span class="local-label">YOUR PERSONAL WORKSPACE</span>
+      </header>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">STAY ORGANIZED</p>
+          <h1>Make room for<br /><span>great work.</span></h1>
+          <p class="subtitle">
+            A calmer way to plan your day, track priorities and get things done.
+          </p>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">YOUR PROGRESS</span>
+          <strong id="progressText">0%</strong>
+          <div class="progress-track">
+            <span id="progressBar"> </span>
+          </div>
+          <small id="progressDetail">0 of 0 tasks completed</small>
+        </div>
+      </section>
+      <section class="workspace">
+        <form id="taskForm" class="composer">
+          <div class="input-wrap">
+            <label for="taskInput">ADD A TASK</label>
+            <input
+              id="taskInput"
+              maxlength="100"
+              placeholder="What needs your attention?"
+              required
+            />
+          </div>
+          <select id="categoryInput" aria-label="Task category">
+            <option>Work</option>
+            <option>Personal</option>
+            <option>Study</option>
+          </select>
+          <input id="dueDateInput" type="date" aria-label="Due date" />
+          <button class="primary-btn" type="submit">+ Add task</button>
+        </form>
+        <div class="list-heading">
+          <div>
+            <p class="eyebrow">YOUR PLAN</p>
+            <h2>Tasks <span id="taskCount">0</span></h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="active">Active</button>
+            <button class="filter" data-filter="completed">Completed</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search your tasks…"
+            aria-label="Search tasks"
+          />
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="all">All categories</option>
+            <option>Work</option>
+            <option>Personal</option>
+            <option>Study</option>
+          </select>
+        </div>
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+        <p id="emptyState" class="empty-state">
+          You're all caught up. Add a task to get started ✨
+        </p>
+        <footer>
+          <span>Saved automatically on this device</span>
+          <button id="clearCompleted" class="text-btn" type="button">
+            Clear completed
+          </button>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>

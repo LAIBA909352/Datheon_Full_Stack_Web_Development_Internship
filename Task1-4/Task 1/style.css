@@ -1,0 +1,179 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5ff;
+    color: #222;
+}
+
+header {
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+}
+
+header h2 {
+    color: #6558d3;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #222;
+}
+
+nav a:hover {
+    color: #6558d3;
+}
+
+button {
+    padding: 8px 12px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+}
+
+#menuBtn {
+    display: none;
+}
+
+.hero {
+    min-height: 75vh;
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #e9e7ff;
+}
+
+.hero h1 {
+    font-size: 45px;
+}
+
+.hero span {
+    color: #6558d3;
+}
+
+.hero p {
+    margin: 15px 0;
+}
+
+.avatar {
+    font-size: 100px;
+    background: white;
+    padding: 40px;
+    border-radius: 50%;
+}
+
+.btn {
+    display: inline-block;
+    background: #6558d3;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+section:not(.hero) {
+    padding: 60px 10%;
+}
+
+section h2 {
+    margin-bottom: 25px;
+    color: #6558d3;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+}
+
+.cards div {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+footer {
+    text-align: center;
+    background: #222;
+    color: white;
+    padding: 20px;
+}
+
+/* Dark Mode */
+
+body.dark {
+    background: #17182b;
+    color: white;
+}
+
+body.dark header,
+body.dark .cards div {
+    background: #292b43;
+    color: white;
+}
+
+body.dark nav a {
+    color: white;
+}
+
+body.dark .hero {
+    background: #252640;
+}
+
+/* Mobile Responsive */
+
+@media(max-width: 650px) {
+    #menuBtn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        right: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        flex-direction: column;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    body.dark nav {
+        background: #292b43;
+    }
+}
